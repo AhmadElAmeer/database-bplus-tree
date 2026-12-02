@@ -1,0 +1,3 @@
+build*/
+*.db
+__pycache__/
