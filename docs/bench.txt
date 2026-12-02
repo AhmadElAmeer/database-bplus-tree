@@ -1,0 +1,27 @@
+N = 1000000 keys (8-byte keys, 32-byte values)
+
+bpt pool 1 MiB         random insert            26.602 s        37592 ops/s  disk writes 954433, reads 954389
+bpt pool 1 MiB         random lookup            10.779 s        92769 ops/s  disk reads per lookup 1.03
+bpt pool 1 MiB         range scan x100           0.078 s      2569052 ops/s  
+bpt pool 1 MiB         height 3, 15668 pages, file 61.2 MiB, leaf fill 69%
+bpt pool 256 MiB       random insert             8.682 s       115187 ops/s  disk writes 15670, reads 0
+bpt pool 256 MiB       random lookup             1.312 s       762065 ops/s  disk reads per lookup 0.00
+bpt pool 256 MiB       range scan x100           0.030 s      6772493 ops/s  
+bpt pool 256 MiB       height 3, 15668 pages, file 61.2 MiB, leaf fill 69%
+bpt, append split      sequential insert         6.070 s       164737 ops/s  file 42 MiB, leaf fill 99%
+bpt, even split        sequential insert         9.008 s       111014 ops/s  file 85 MiB, leaf fill 49%
+std::map (memory)      random insert             1.302 s       768191 ops/s  
+std::map (memory)      random lookup             1.666 s       600229 ops/s  
+std::map (memory)      range scan x100           0.038 s      5330248 ops/s  
+SQLite (cache 1 MiB)   random insert             2.618 s       381998 ops/s  
+SQLite (cache 1 MiB)   random lookup             3.824 s       261475 ops/s  
+SQLite (cache 1 MiB)   range scan x100           0.020 s      9960422 ops/s  
+SQLite (cache 1 MiB)   file 49.4 MiB
+SQLite (cache 256 MiB) random insert             1.406 s       711116 ops/s  
+SQLite (cache 256 MiB) random lookup             3.849 s       259807 ops/s  
+SQLite (cache 256 MiB) range scan x100           0.024 s      8189541 ops/s  
+SQLite (cache 256 MiB) file 49.4 MiB
+
+real	1m18.566s
+user	1m9.877s
+sys	0m7.731s

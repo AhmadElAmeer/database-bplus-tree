@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SQLite headers (for the benchmark comparison)
+        run: sudo apt-get update -q && sudo apt-get install -y -q libsqlite3-dev
+      - name: Build (-Wall -Wextra -Wpedantic -Werror)
+        run: |
+          cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }}
+          cmake --build build -j2
+      - name: Unit tests (differential against std::map, invariants, persistence, corruption) and CLI test
+        run: ctest --test-dir build --output-on-failure
+      - name: Same tests under AddressSanitizer + UBSan (fewer random operations)
+        run: |
+          cmake -S . -B build-san -DCMAKE_BUILD_TYPE=Debug -DBPT_SANITIZE=ON -DBPT_TEST_ARGS=--quick -DCMAKE_CXX_COMPILER=${{ matrix.compiler }}
+          cmake --build build-san -j2
+          ctest --test-dir build-san --output-on-failure
+      - name: Benchmark smoke run (50,000 keys)
+        run: cd build && ./bpt_bench 50000
