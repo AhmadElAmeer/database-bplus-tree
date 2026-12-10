@@ -1,5 +1,6 @@
 // Tests for the pager and the B+ tree. Plain C++, no framework:
 // each test is a function; CHECK records a failure and carries on.
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
